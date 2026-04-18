@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; }
+body {
+  @apply bg-industrial-50 text-industrial-900 antialiased;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Scrollbar sutil */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { @apply bg-industrial-300 rounded; }
+::-webkit-scrollbar-track { @apply bg-industrial-100; }
+
+/* Componentes ---------------------------------------- */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center px-4 py-2 rounded-md font-medium
+           transition-colors text-sm disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary   { @apply btn bg-steel-600 text-white hover:bg-steel-700; }
+  .btn-secondary { @apply btn bg-industrial-200 text-industrial-800 hover:bg-industrial-300; }
+  .btn-danger    { @apply btn bg-red-600 text-white hover:bg-red-700; }
+  .btn-success   { @apply btn bg-emerald-600 text-white hover:bg-emerald-700; }
+
+  .card {
+    @apply bg-white rounded-lg border border-industrial-200 shadow-sm;
+  }
+  .card-header {
+    @apply px-5 py-3 border-b border-industrial-200 flex items-center justify-between;
+  }
+  .card-body { @apply p-5; }
+
+  .input, .select, .textarea {
+    @apply w-full rounded-md border border-industrial-300 bg-white px-3 py-2 text-sm
+           focus:outline-none focus:ring-2 focus:ring-steel-500 focus:border-steel-500;
+  }
+  .label { @apply block text-xs font-semibold uppercase tracking-wide text-industrial-600 mb-1; }
+
+  .table        { @apply w-full text-sm; }
+  .table th     { @apply text-left font-semibold text-industrial-600 uppercase text-xs tracking-wide px-3 py-2 border-b border-industrial-200 bg-industrial-50; }
+  .table td     { @apply px-3 py-2 border-b border-industrial-100; }
+  .table tr:hover td { @apply bg-industrial-50; }
+
+  .badge { @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold; }
+}
